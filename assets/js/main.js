@@ -115,3 +115,73 @@
 			});
 
 })(jQuery);
+
+// Scroll-led portfolio storytelling.
+(function() {
+	var progress = document.querySelector('.scroll-progress span'),
+		header = document.getElementById('header'),
+		cue = document.querySelector('.scroll-cue'),
+		parallaxItems = document.querySelectorAll('[data-parallax]'),
+		revealItems = document.querySelectorAll('[data-reveal]'),
+		frameRequested = false;
+
+	function updateScrollState() {
+		var scrollTop = window.pageYOffset || document.documentElement.scrollTop,
+			scrollable = document.documentElement.scrollHeight - window.innerHeight,
+			progressValue = scrollable > 0 ? scrollTop / scrollable : 0;
+
+		if (progress) {
+			progress.style.transform = 'scaleX(' + progressValue + ')';
+		}
+
+		if (header) {
+			header.style.setProperty('--hero-shift', Math.min(scrollTop * 0.08, 70) + 'px');
+			header.style.setProperty('--hero-glow-shift', Math.min(scrollTop * 0.04, 40) + 'px');
+		}
+
+		if (cue) {
+			cue.style.opacity = Math.max(0, 1 - (scrollTop / Math.max(window.innerHeight * 0.65, 1)));
+		}
+
+		Array.prototype.forEach.call(parallaxItems, function(item) {
+			var box = item.getBoundingClientRect(),
+				depth = parseFloat(item.getAttribute('data-parallax')) || 0,
+				centerOffset = (window.innerHeight / 2) - (box.top + (box.height / 2)),
+				imageShift = Math.max(-20, Math.min(20, centerOffset * depth * 0.12));
+
+			item.style.setProperty('--image-shift', imageShift + 'px');
+		});
+
+		frameRequested = false;
+	}
+
+	function requestScrollUpdate() {
+		if (!frameRequested) {
+			window.requestAnimationFrame(updateScrollState);
+			frameRequested = true;
+		}
+	}
+
+	window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+	window.addEventListener('resize', requestScrollUpdate);
+	updateScrollState();
+
+	if ('IntersectionObserver' in window) {
+		var revealObserver = new IntersectionObserver(function(entries) {
+			entries.forEach(function(entry) {
+				if (entry.isIntersecting) {
+					entry.target.classList.add('is-visible');
+					revealObserver.unobserve(entry.target);
+				}
+			});
+		}, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+
+		Array.prototype.forEach.call(revealItems, function(item) {
+			revealObserver.observe(item);
+		});
+	} else {
+		Array.prototype.forEach.call(revealItems, function(item) {
+			item.classList.add('is-visible');
+		});
+	}
+})();
