@@ -3580,3 +3580,78 @@ input, select, textarea {
 			width: 100%;
 		}
 	}
+
+
+/* Table Clock portfolio feature */
+
+	.table-clock-feature {
+		align-items: center;
+		background: linear-gradient(145deg, #edf7f3, #ffffff 65%);
+		display: grid;
+		gap: clamp(1.25rem, 3vw, 2.5rem);
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+		margin: 0 0 1.5em;
+		padding: clamp(1.15rem, 3vw, 2rem);
+	}
+
+	.table-clock-feature .project-meta {
+		margin: 0 0 0.65em !important;
+	}
+
+	.table-clock-feature h3 {
+		font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+		line-height: 1.1;
+		margin: 0 0 0.45em;
+	}
+
+	.table-clock-copy > p:not(.project-meta) {
+		font-size: 1em;
+		margin-bottom: 0.8em;
+	}
+
+	.table-clock-points {
+		font-size: 0.88em;
+		line-height: 1.6;
+		margin: 0 0 1.15em;
+	}
+
+	.table-clock-actions {
+		flex-wrap: wrap;
+		gap: 0.6em;
+		margin: 0;
+	}
+
+	.table-clock-actions li {
+		padding: 0;
+	}
+
+	.table-clock-actions .button.primary {
+		background: #08715c;
+		border-color: #08715c;
+	}
+
+	.table-clock-actions .button.primary:hover {
+		background: #075b4b;
+		border-color: #075b4b;
+	}
+
+	.table-clock-actions a:focus-visible {
+		outline: 2px solid var(--accent-dark);
+		outline-offset: 3px;
+	}
+
+	.table-clock-preview {
+		background: #101820;
+		border-radius: 0.55em;
+		display: grid;
+		justify-items: center;
+		padding: clamp(0.65rem, 2vw, 1.25rem);
+	}
+
+	.table-clock-preview img {
+		border-radius: 0.45em;
+		display: block;
+		height: auto;
+		max-width: 16rem;
+		width: 100%;
+	}
